@@ -8,7 +8,7 @@ export interface ExcelPropertyRow {
   bedrooms: string | number;
   bathrooms: string | number;
   parking_spaces?: string | number;
-  lot_area: string | number;
+  lot_area?: string | number;
   built_area: string | number;
   Map_link?: string;
   is_private?: string | boolean;
@@ -86,7 +86,7 @@ export interface PropertyToCreate {
   bedrooms: number;
   bathrooms: number;
   parking_spaces?: number;
-  lot_area: number;
+  lot_area: number | null;
   built_area: number;
   Map_link?: string;
   is_private: boolean;

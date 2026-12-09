@@ -68,7 +68,7 @@ export async function POST(request: Request) {
       bedrooms: parseInt(String(row.bedrooms)),
       bathrooms: parseInt(String(row.bathrooms)),
       parking_spaces: row.parking_spaces ? parseInt(String(row.parking_spaces)) : undefined,
-      lot_area: parseFloat(String(row.lot_area)),
+      lot_area: String(row.lot_area ?? '').trim() === '' ? null : parseFloat(String(row.lot_area)),
       built_area: parseFloat(String(row.built_area)),
       Map_link: row.Map_link ? String(row.Map_link).trim() : undefined,
       is_private: parseBoolean(row.is_private),

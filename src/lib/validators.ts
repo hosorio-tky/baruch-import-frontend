@@ -101,12 +101,8 @@ export function validatePropertyRow(
     }
   }
 
-  if (safeTrim(row.lot_area) === '') {
-    errors.push({
-      field: 'lot_area',
-      message: 'El área del lote es requerida',
-    });
-  } else {
+  // lot_area es opcional (los apartamentos no tienen parcela)
+  if (safeTrim(row.lot_area) !== '') {
     const lotArea = parseFloat(String(row.lot_area));
     if (isNaN(lotArea) || lotArea < 0) {
       errors.push({
